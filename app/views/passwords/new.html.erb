@@ -1,0 +1,48 @@
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full">
+    <div class="bg-white rounded-lg shadow-xl p-8">
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+          </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900">Mot de passe oublié ?</h2>
+        <p class="mt-2 text-gray-600">Entrez votre adresse email et nous vous enverrons un lien pour réinitialiser votre
+          mot de passe.</p>
+      </div>
+
+      <%= form_with url: passwords_path, method: :post, class: "space-y-6" do |f| %>
+        <div>
+          <%= f.label :email, "Adresse email", class: "block text-sm font-semibold text-gray-900 mb-2" %>
+          <%= f.email_field :email,
+            required: true,
+            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500",
+            placeholder: "vous@exemple.com"
+          %>
+        </div>
+
+        <%= f.submit "Envoyer le lien de réinitialisation", class: "w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition" %>
+      <% end %>
+
+      <div class="mt-6 text-center">
+        <%= link_to new_session_path, class: "text-indigo-600 hover:text-indigo-800 font-semibold flex items-center justify-center" do %>
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Retour à la connexion
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="mt-8 text-center">
+      <div class="flex items-center justify-center text-sm text-gray-600">
+        <svg class="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        <span>Vos données sont protégées et sécurisées</span>
+      </div>
+    </div>
+  </div>
+</div>

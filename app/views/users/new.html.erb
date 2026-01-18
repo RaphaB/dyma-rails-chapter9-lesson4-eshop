@@ -1,0 +1,96 @@
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full">
+    <div class="bg-white rounded-lg shadow-xl p-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Créer un compte</h2>
+        <p class="mt-2 text-gray-600">Rejoignez EShop dès aujourd'hui</p>
+      </div>
+
+      <%= form_with model: @user, class: "space-y-6" do |f| %>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <%= f.label :first_name, "Prénom *", class: "block text-sm font-semibold text-gray-900 mb-2" %>
+            <%= f.text_field :first_name,
+              required: true,
+              class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500",
+              placeholder: "Jean"
+            %>
+          </div>
+          <div>
+            <%= f.label :last_name, "Nom *", class: "block text-sm font-semibold text-gray-900 mb-2" %>
+            <%= f.text_field :last_name,
+              required: true,
+              class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500",
+              placeholder: "Dupont"
+            %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :email, "Adresse email *", class: "block text-sm font-semibold text-gray-900 mb-2" %>
+          <%= f.email_field :email,
+            require: true,
+            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500",
+            placeholder: "vous@exemple.com"
+          %>
+        </div>
+
+        <div>
+          <%= f.label :password, "Mot de passe *", class: "block text-sm font-semibold text-gray-900 mb-2" %>
+          <%= f.password_field :password,
+            required: true,
+            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500",
+            placeholder: "••••••••"
+          %>
+          <p class="mt-1 text-sm text-gray-600">Au moins 8 caractères</p>
+        </div>
+
+        <div>
+          <%= f.label :password_confirmation, "Confirmer le mot de passe *", class: "block text-sm font-semibold text-gray-900 mb-2" %>
+          <%= f.password_field :password_confirmation,
+            required: true,
+            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500",
+            placeholder: "••••••••"
+          %>
+        </div>
+
+        <%= f.submit "Créer mon compte", class: "w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition" %>
+      <% end %>
+
+      <div class="mt-6 text-center">
+        <p class="text-gray-600">
+          Déjà un compte ?
+          <%= link_to "Se connecter", new_session_path, class: "text-indigo-600 hover:text-indigo-800 font-semibold" %>
+        </p>
+      </div>
+    </div>
+
+    <!-- Benefits -->
+    <div class="mt-8 grid grid-cols-3 gap-4">
+      <div class="text-center">
+        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <p class="text-sm text-gray-600">Livraison gratuite</p>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+          </svg>
+        </div>
+        <p class="text-sm text-gray-600">Offres exclusives</p>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+        </div>
+        <p class="text-sm text-gray-600">Garantie 2 ans</p>
+      </div>
+    </div>
+  </div>
+</div>
